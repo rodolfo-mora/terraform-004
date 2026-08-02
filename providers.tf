@@ -18,6 +18,8 @@ terraform {
 provider "aws" {
   region = "eu-north-1"
   default_tags {
-    tags = local.common_tags
+    tags = merge(local.common_tags, 
+      {Name = local.app_name}
+    )
   }
 }
